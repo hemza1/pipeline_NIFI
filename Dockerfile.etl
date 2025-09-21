@@ -1,0 +1,21 @@
+FROM python:3.11-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git curl ca-certificates && \
+    rm -rf /var/lib/apt/lists/*
+
+ENV PIP_NO_CACHE_DIR=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+
+# Màj pip puis install des libs
+RUN python -m pip install --upgrade pip && \
+    pip install --no-cache-dir \
+      duckdb==1.0.0 \
+      dbt-core==1.8.6 \
+      dbt-duckdb==1.8.3 \
+      great-expectations==0.18.14 \
+      duckdb-engine==0.13.4 \
+      pandas==2.2.2 \
+      pyarrow==16.1.0
+
+WORKDIR /app
+CMD ["bash","-lc","tail -f /dev/null"]
